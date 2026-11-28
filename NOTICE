@@ -1,0 +1,28 @@
+Jevil Deck
+Copyright (C) 2026 Jyoti Prakash Dutta (j4jevil)
+https://github.com/j4jevil/jevil-deck
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later version,
+with the additional attribution terms at the end of the LICENSE file.
+
+This notice must be kept in every copy and every modified version (see LICENSE,
+Additional Terms).
+
+------------------------------------------------------------------------------
+Third-party code
+
+The desk panel in panel/ began as a fork of an MIT-licensed open-source panel.
+Its original licence and copyright notice are kept in panel/third_party_license.txt,
+as the MIT licence requires. Modifications are Copyright (C) 2026 Jyoti Prakash Dutta
+and are licensed under the AGPL-3.0-or-later terms above.
+
+Rust crates used by the hub keep their own licences (see jevil_deck/Cargo.toml).
+
+------------------------------------------------------------------------------
+Media credits (feature video attached to releases)
+
+Music bed: earshot (MIT licence), https://github.com/Leonxlnx/earshot
+Voice-over: Kokoro text-to-speech, voice af_heart (Apache-2.0)
+Sound effects: generated locally with Stable Audio 3 Small in ComfyUI

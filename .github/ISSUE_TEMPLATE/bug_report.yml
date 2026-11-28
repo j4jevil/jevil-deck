@@ -1,0 +1,22 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Windows version
+  - type: input
+    attributes:
+      label: Phone model and Android version
+  - type: input
+    attributes:
+      label: Jevil Deck version
+  - type: markdown
+    attributes:
+      value: Never attach pairing.json or config.json. Security problems go to the private advisory form, see SECURITY.md.

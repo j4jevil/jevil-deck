@@ -1,0 +1,63 @@
+# Start menu entries the deck's All apps list leaves out. One pattern per line, matched case-insensitively
+# anywhere in the app's name. Edit freely; jevil_deck rereads it within 5 minutes.
+uninstall
+help
+documentation
+module docs
+website
+faq
+readme
+updater
+update
+error report
+crash report
+reset preferences
+skinned
+command prompt
+powershell
+native tools
+cross tools
+developer
+software development kit
+app cert kit
+application verifier
+debuggable
+install additional tools
+inno setup
+ghostscript
+idle (python
+python 3.
+miniforge prompt
+antigravity cli
+odbc
+iscsi
+local security policy
+system configuration
+system information
+computer management
+event viewer
+performance monitor
+resource monitor
+registry editor
+recovery drive
+memory diagnostic
+disk cleanup
+defragment
+character map
+narrator
+magnifier
+on-screen keyboard
+voice access
+live captions
+windows tools
+windows app cert
+spreadsheet compare
+office language preferences
+get started
+visual studio installer
+steam support center
+app recovery
+remote desktop connection
+click to do
+windows backup
+run

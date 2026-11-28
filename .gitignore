@@ -1,0 +1,25 @@
+# build output
+/jevil_deck/target/
+/console/build/
+*.apk
+*.idsig
+*.exe
+/bin/
+
+# toolchains (download per docs/building.md)
+/toolchain/
+
+# signing keys and secrets: never commit
+*.keystore
+*.jks
+pairing.json
+hotspot.json
+claude_link.json
+ai_providers.json
+ai_history.json
+config.json
+config.prev.json
+*.log
+.env
+/brag_output/
+/docs/media/*.mp4

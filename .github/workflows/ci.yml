@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: jevil_deck
+      - name: Test and build the PC app
+        working-directory: jevil_deck
+        run: |
+          cargo test --release --locked
+          cargo build --release --locked
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK packages
+        shell: bash
+        run: |
+          sm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat"
+          yes | "$sm" --install "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      - name: Build the phone app (debug key)
+        shell: bash
+        run: bash console/build.sh
+      - name: Check panel scripts parse
+        shell: bash
+        run: for f in $(find panel -name '*.js'); do node --check "$f"; done

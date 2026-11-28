@@ -1,0 +1,56 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test and build the PC app
+        working-directory: jevil_deck
+        run: |
+          cargo test --release --locked
+          cargo build --release --locked
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK packages
+        shell: bash
+        run: |
+          sm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat"
+          yes | "$sm" --install "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      - name: Build and sign the phone app
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          export KEYSTORE="$RUNNER_TEMP/release.jks"
+          echo "$KEYSTORE_B64" | base64 -d > "$KEYSTORE"
+          bash console/build.sh
+          rm -f "$KEYSTORE"
+      - name: Package
+        shell: pwsh
+        run: |
+          $d = 'dist/jevil_deck'
+          New-Item -ItemType Directory -Force "$d/www", "$d/tools" | Out-Null
+          Copy-Item jevil_deck/target/release/jevil_deck.exe $d
+          Copy-Item -Recurse panel/* "$d/www"
+          Copy-Item tools/*.ps1, tools/*.sh "$d/tools"
+          Copy-Item LICENSE, NOTICE, README.md $d
+          Compress-Archive -Path "$d/*" -DestinationPath dist/jevil_deck_windows.zip
+          Copy-Item console/jevil_deck_console.apk dist/
+          Push-Location dist
+          Get-FileHash jevil_deck_windows.zip, jevil_deck_console.apk -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii sha256sums.txt
+          Pop-Location
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/jevil_deck_windows.zip dist/jevil_deck_console.apk dist/sha256sums.txt --title "Jevil Deck $GITHUB_REF_NAME" --generate-notes

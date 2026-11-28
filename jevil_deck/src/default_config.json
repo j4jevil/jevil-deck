@@ -1,0 +1,447 @@
+{
+ "weather": {
+  "city": "Tallinn",
+  "lat": 59.437,
+  "lon": 24.745,
+  "unit": "celsius",
+  "model": ""
+ },
+ "codexBar": {
+  "providers": [
+   "claude",
+   "codex",
+   "antigravity",
+   "grok"
+  ],
+  "rotate": true,
+  "pageSize": 2,
+  "rotateInterval": 8,
+  "codexLiveQuota": false
+ },
+ "night": {
+  "enabled": false,
+  "start": "00:30",
+  "end": "07:30",
+  "brightness": 0.02
+ },
+ "display": {
+  "appearance": null,
+  "wallpaper": {
+   "dim": 45,
+   "blur": 0
+  },
+  "language": "auto",
+  "showSeconds": false,
+  "weekStart": "monday",
+  "hour12": false,
+  "idleReturnSec": 90,
+  "vibrate": true,
+  "finishToast": true,
+  "finishSound": false,
+  "approvalSound": false,
+  "finishSoundVolume": 70,
+  "volumeKeys": true,
+  "standby": "off",
+  "standbyGraceSec": 30,
+  "orientation": "landscape",
+  "tabletRows": false,
+  "theme": "jevil",
+  "accent": "#FF7A1A",
+  "artTint": false,
+  "autoBrightness": false,
+  "nightWhenDark": false,
+  "nightWhenUnreachable": false,
+  "unreachableNightDelayMin": 5,
+  "proximityWake": true,
+  "pixelShift": false,
+  "controlsTop": false,
+  "pageBar": "dots",
+  "pageBarSide": "bottom",
+  "idleDimMin": 0,
+  "pin": false,
+  "homeScreen": false,
+  "keepAwake": true,
+  "openOnConnect": true,
+  "followComputerLock": false,
+  "wakeOnUnlock": false,
+  "lockPhoneWithShortcut": false,
+  "homePage": null,
+  "switchCountdownSec": 3,
+  "touchGraceSec": 20,
+  "minDwellSec": 15,
+  "holdMaxMin": 0
+ },
+ "homePage": "system",
+ "wallpaperRev": null,
+ "pages": [
+  {
+   "id": "system",
+   "title": "System",
+   "icon": "📊",
+   "enabled": true,
+   "idleSec": null,
+   "appearance": null,
+   "widgets": [
+    {
+     "id": "system-chart-0",
+     "appearance": null,
+     "options": {
+      "metrics": [
+       "cpu"
+      ]
+     },
+     "type": "chart",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 3
+    },
+    {
+     "id": "system-chart-1",
+     "appearance": null,
+     "options": {
+      "metrics": [
+       "gpu"
+      ]
+     },
+     "type": "chart",
+     "x": 6,
+     "y": 0,
+     "w": 6,
+     "h": 3
+    },
+    {
+     "id": "system-meters-2",
+     "appearance": null,
+     "options": {},
+     "type": "meters",
+     "x": 0,
+     "y": 3,
+     "w": 6,
+     "h": 3
+    },
+    {
+     "id": "system-chart-3",
+     "appearance": null,
+     "options": {
+      "metrics": [
+       "down",
+       "up"
+      ]
+     },
+     "type": "chart",
+     "x": 6,
+     "y": 3,
+     "w": 6,
+     "h": 3
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "title": "Game",
+   "icon": "🎮",
+   "enabled": true,
+   "idleSec": null,
+   "appearance": null,
+   "widgets": [
+    {
+     "id": "game-gpu-0",
+     "appearance": null,
+     "options": {},
+     "type": "gpu",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 6
+    },
+    {
+     "id": "game-jevil-mic-1",
+     "appearance": null,
+     "options": {},
+     "type": "jevil-mic",
+     "x": 6,
+     "y": 0,
+     "w": 6,
+     "h": 4
+    },
+    {
+     "id": "game-chart-2",
+     "appearance": null,
+     "options": {
+      "metrics": [
+       "cpu"
+      ]
+     },
+     "type": "chart",
+     "x": 6,
+     "y": 4,
+     "w": 6,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "title": "Audio",
+   "icon": "🎛️",
+   "enabled": true,
+   "idleSec": null,
+   "appearance": null,
+   "widgets": [
+    {
+     "id": "audio-audio-mixer-0",
+     "appearance": null,
+     "options": {},
+     "type": "audio-mixer",
+     "x": 0,
+     "y": 0,
+     "w": 6,
+     "h": 6
+    },
+    {
+     "id": "audio-media-remote-2",
+     "appearance": null,
+     "options": {},
+     "type": "media-remote",
+     "x": 6,
+     "y": 3,
+     "w": 6,
+     "h": 3
+    },
+    {
+     "id": "audio-jevil-mic",
+     "appearance": null,
+     "options": {},
+     "type": "jevil-mic",
+     "x": 6,
+     "y": 0,
+     "w": 6,
+     "h": 3
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "title": "Media",
+   "icon": "🎵",
+   "enabled": true,
+   "idleSec": null,
+   "appearance": null,
+   "widgets": [
+    {
+     "id": "media-media-0",
+     "appearance": null,
+     "options": {},
+     "type": "media",
+     "x": 0,
+     "y": 0,
+     "w": 12,
+     "h": 6
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "Apps",
+   "icon": "🚀",
+   "enabled": true,
+   "idleSec": null,
+   "appearance": null,
+   "widgets": [
+    {
+     "id": "apps-apps-0",
+     "appearance": null,
+     "options": {},
+     "type": "apps",
+     "x": 0,
+     "y": 0,
+     "w": 7,
+     "h": 6
+    },
+    {
+     "id": "apps-processes-1",
+     "appearance": null,
+     "options": {},
+     "type": "processes",
+     "x": 7,
+     "y": 0,
+     "w": 5,
+     "h": 6
+    }
+   ]
+  }
+ ],
+ "cameras": [],
+ "shortcuts": [
+  {
+   "id": "terminal",
+   "label": "Terminal",
+   "icon": "⌨️",
+   "color": "#4b5563",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "explorer",
+   "label": "Files",
+   "icon": "📁",
+   "color": "#e5b84b",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": -1731972793,
+   "iconUpload": false
+  },
+  {
+   "id": "vscode",
+   "label": "VS Code",
+   "icon": "📝",
+   "color": "#2f80ed",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "browser",
+   "label": "Browser",
+   "icon": "🌐",
+   "color": "#0ea5e9",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "spotify",
+   "label": "Spotify",
+   "icon": "🎧",
+   "color": "#1db954",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "calc",
+   "label": "Calculator",
+   "icon": "🧮",
+   "color": "#64748b",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": -1954438933,
+   "iconUpload": false
+  },
+  {
+   "id": "settings",
+   "label": "Settings",
+   "icon": "⚙️",
+   "color": "#94a3b8",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "snip",
+   "label": "Snip",
+   "icon": "✂️",
+   "color": "#14b8a6",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "taskmgr",
+   "label": "Task Manager",
+   "icon": "📊",
+   "color": "#22c55e",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": -1566613462,
+   "iconUpload": false
+  },
+  {
+   "id": "mute",
+   "label": "Mute",
+   "icon": "🔇",
+   "color": "#f59e0b",
+   "iconSize": null,
+   "toggle": true,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "monitoroff",
+   "label": "Screen Off",
+   "icon": "🌙",
+   "color": "#6366f1",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  },
+  {
+   "id": "lock",
+   "label": "Lock",
+   "icon": "🔒",
+   "color": "#ef4444",
+   "iconSize": null,
+   "toggle": false,
+   "hold": false,
+   "cycle": false,
+   "iconRev": null,
+   "iconUpload": false
+  }
+ ],
+ "rules": [],
+ "charge": {
+  "enabled": false,
+  "min": 50,
+  "max": 80
+ },
+ "opencode": {
+  "alwaysCountdownSec": 10
+ },
+ "bridge": {
+  "clipboard": false,
+  "notifications": false,
+  "copyCodes": false,
+  "supported": false
+ },
+ "jevil": {
+  "gestures": {
+   "faceDown": { "on": true, "action": "focus" },
+   "chop": { "on": false, "action": "mic" },
+   "twist": { "on": true, "action": "nextPage" },
+   "knock": { "on": true, "action": "playPause", "sensitivity": 2 },
+   "pickUp": { "on": false, "action": "wake" }
+  },
+  "night": { "auto": true, "darkLux": 1, "lightLux": 5, "brightness": 0.05 }
+ }
+}
