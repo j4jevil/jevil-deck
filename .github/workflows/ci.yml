@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           sm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat"
-          yes | "$sm" --install "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          (yes || true) | "$sm" --install "platforms;android-35" "build-tools;35.0.0" > /dev/null
       - name: Build the phone app (debug key)
         shell: bash
         run: bash console/build.sh
