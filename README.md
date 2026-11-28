@@ -1,15 +1,40 @@
 # Jevil Deck
 
-**Turn a spare Android phone into a live control deck for your Windows PC.**
+**Your spare phone becomes a live window into your PC: not a grid of buttons, but a console that shows what your PC is doing and streams any screen or window, without draining the phone's battery.**
 
 [![Jevil Deck feature video](docs/media/brag.jpg)](https://github.com/j4jevil/jevil-deck/releases/latest)
 
 *Click the picture for the releases page; the 68-second feature video `jevil_deck_features.mp4` is attached to every release.*
 
-Jevil Deck is two small programs: a Rust app that runs quietly on your PC (`jevil_deck.exe`), and an Android app
-that shows a live, touch-first panel over your Wi-Fi. No cloud, no account, nothing leaves your network.
+Most "phone as a deck" apps give you shortcut buttons. Jevil Deck is a live console: one small Rust program on the PC
+(`jevil_deck.exe`) and an Android app that shows your PC's state, controls it, and watches it, over your own Wi-Fi.
 
-## Features
+## What makes it different
+
+**Stream the whole screen or one window, built to spare the battery.**
+Pick a monitor or any single window and it appears on the phone. The PC captures with Windows Graphics Capture and sends
+a frame **only when the picture actually changes**: a still code editor costs nothing, and no video stream keeps the
+phone's radio and decoder busy. While a game or video is moving the cap is 25 fps; when nothing moves it drops to
+10 fps. The viewer pauses itself when it is off-screen, and the PC drops a capture 3 seconds after the phone stops asking.
+Each frame takes about 6.5 ms of PC time (capture, shrink on all cores, JPEG through Windows' built-in encoder),
+and the hub used about 1.7% of total CPU while streaming. Slide the right edge to jump between windows.
+
+**Live, not static.** Gauges, AI sessions, audio levels and processes update continuously. The deck notices what you
+are doing (a call, a game, a video) and can switch to the right page by itself.
+
+**Built for people who code with AI agents.** Quotas, live sessions with context and cost, the current step, and
+tokens per hour for Claude Code and Codex, plus a `hook` command any other agent can call.
+
+**Your phone becomes real PC hardware.** A trackpad with 3 and 4 finger Windows gestures, a keyboard, and a wireless
+microphone with a jitter buffer that rides out Wi-Fi stalls.
+
+**Private by design.** No cloud, no account, no telemetry. The phone pins the PC's own TLS certificate and every request
+carries a pairing token; mic and trackpad packets are signed and replay-protected. See [docs/security.md](docs/security.md).
+
+**Small and open.** One Rust exe, an APK built without Gradle, a panel you edit on the phone or in the browser, and
+four themes. AGPL-3.0, so it stays open.
+
+## All features
 
 | | |
 |---|---|
