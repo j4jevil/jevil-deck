@@ -2,9 +2,9 @@
 
 **Your spare phone becomes a live window into your PC: not a grid of buttons, but a console that shows what your PC is doing and streams any screen or window, without draining the phone's battery.**
 
-[![Jevil Deck feature video](docs/media/brag.jpg)](https://github.com/j4jevil/jevil-deck/releases/latest)
+<p align="center"><a href="https://github.com/j4jevil/jevil-deck/releases/download/v1.0.0/jevil_deck_features.mp4"><img src="docs/media/demo.gif" width="100%" alt="Jevil Deck streaming a PC game and a code window to the phone"></a></p>
 
-*Click the picture for the releases page; the 68-second feature video `jevil_deck_features.mp4` is attached to every release.*
+<p align="center"><b><a href="https://github.com/j4jevil/jevil-deck/releases/download/v1.0.0/jevil_deck_features.mp4">▶ Watch the 68-second feature video (with sound)</a></b> · <a href="https://github.com/j4jevil/jevil-deck/releases/download/v1.0.0/brag.mp4">20-second teaser</a></p>
 
 Most "phone as a deck" apps give you shortcut buttons. Jevil Deck is a live console: one small Rust program on the PC
 (`jevil_deck.exe`) and an Android app that shows your PC's state, controls it, and watches it, over your own Wi-Fi.
