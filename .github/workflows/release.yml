@@ -47,7 +47,7 @@ jobs:
           Compress-Archive -Path "$d/*" -DestinationPath dist/jevil_deck_windows.zip
           Copy-Item console/jevil_deck_console.apk dist/
           Push-Location dist
-          Get-FileHash jevil_deck_windows.zip, jevil_deck_console.apk -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii sha256sums.txt
+          Get-FileHash jevil_deck_windows.zip, jevil_deck_console.apk -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Join-String -Separator "`n" -OutputSuffix "`n" | Set-Content -NoNewline -Encoding ascii sha256sums.txt
           Pop-Location
       - name: Publish the release
         shell: bash
